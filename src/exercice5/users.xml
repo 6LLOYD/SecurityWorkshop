@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<users>
+	<user type="administrator">
+		<username>admin</username>
+		<password>Passw0rd</password>
+		<email>admin@labs.hack</email>
+		<description>An admin account</description>
+	</user>
+	<user type="member">
+		<username>member</username>
+		<password>m3mb3r</password>
+		<email>member@labs.hack</email>
+		<description>And a member account</description>
+	</user>
+</users>

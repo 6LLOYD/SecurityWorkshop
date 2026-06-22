@@ -1,0 +1,266 @@
+/* =========================================================
+   Style commun aux exercices de sécurité
+   Palette : vert pomme (pas trop clair) sur fond blanc, soft
+   N'affecte que la présentation, aucun impact sur le PHP.
+   ========================================================= */
+
+:root {
+    --vert-pomme:        #6aa329; /* vert pomme principal, pas trop clair */
+    --vert-pomme-fonce:  #4e7d1c; /* pour le survol / accents */
+    --vert-pomme-clair:  #eef6e2; /* fond doux des blocs */
+    --vert-bordure:      #cfe3b0;
+    --texte:             #2f3a23;
+    --texte-doux:        #5d6b4a;
+    --blanc:             #ffffff;
+    --ombre:             0 4px 18px rgba(106, 163, 41, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2.5rem 1rem 3rem;
+    background-color: var(--blanc);
+    color: var(--texte);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Titres --- */
+h1 {
+    color: var(--vert-pomme-fonce);
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+    border-bottom: 3px solid var(--vert-pomme);
+    padding-bottom: 0.5rem;
+}
+
+h2 {
+    color: var(--vert-pomme);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 1.6rem 0 0.6rem;
+}
+
+h3 {
+    color: var(--texte);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 1rem 0 0.4rem;
+}
+
+p {
+    color: var(--texte-doux);
+    margin: 0.4rem 0;
+}
+
+a {
+    color: var(--vert-pomme-fonce);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    color: var(--vert-pomme);
+    text-decoration: underline;
+}
+
+/* --- Barre de navigation (page d'accueil) --- */
+navbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+navbar a {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    background-color: var(--vert-pomme);
+    color: var(--blanc);
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+navbar a:hover {
+    background-color: var(--vert-pomme-fonce);
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+/* --- Header --- */
+header {
+    display: block;
+    margin-bottom: 1rem;
+}
+
+/* --- Bloc principal --- */
+#main {
+    background-color: var(--vert-pomme-clair);
+    border: 1px solid var(--vert-bordure);
+    border-radius: 14px;
+    padding: 1.5rem 1.8rem;
+    box-shadow: var(--ombre);
+    margin-top: 1rem;
+}
+
+/* --- Formulaires --- */
+form {
+    background-color: var(--vert-pomme-clair);
+    border: 1px solid var(--vert-bordure);
+    border-radius: 14px;
+    padding: 1.5rem 1.8rem;
+    box-shadow: var(--ombre);
+    margin: 1.2rem 0;
+    display: inline-block;
+    min-width: 280px;
+}
+
+#main form {
+    box-shadow: none;
+    background-color: var(--blanc);
+}
+
+table {
+    border-collapse: collapse;
+    margin: 0 auto;
+}
+
+table td {
+    padding: 0.4rem 0.5rem;
+    color: var(--texte);
+}
+
+label {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--texte);
+    margin: 0.3rem 0.5rem 0.3rem 0;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--vert-bordure);
+    border-radius: 8px;
+    background-color: var(--blanc);
+    color: var(--texte);
+    font-size: 0.95rem;
+    margin: 0.3rem 0;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus {
+    border-color: var(--vert-pomme);
+    box-shadow: 0 0 0 3px rgba(106, 163, 41, 0.18);
+}
+
+/* --- Boutons --- */
+input[type="submit"],
+button {
+    margin-top: 0.8rem;
+    padding: 0.6rem 1.4rem;
+    background-color: var(--vert-pomme);
+    color: var(--blanc);
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+input[type="submit"]:hover,
+button:hover {
+    background-color: var(--vert-pomme-fonce);
+    transform: translateY(-1px);
+}
+
+input[type="submit"]:active,
+button:active {
+    transform: translateY(0);
+}
+
+/* --- Barre d'actions de l'exercice (retour accueil + résolu) --- */
+.exo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 2.2rem 0 0.5rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--vert-bordure);
+}
+
+.btn-retour {
+    display: inline-block;
+    padding: 0.55rem 1.2rem;
+    border: 2px solid var(--vert-pomme);
+    border-radius: 8px;
+    color: var(--vert-pomme-fonce);
+    background-color: var(--blanc);
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-retour:hover {
+    background-color: var(--vert-pomme);
+    color: var(--blanc);
+    text-decoration: none;
+}
+
+/* annule la marge haute des boutons globaux dans cette barre */
+.btn-resolu {
+    margin-top: 0;
+}
+
+.exo-actions.est-resolu .btn-resolu {
+    background-color: var(--vert-pomme-fonce);
+    box-shadow: 0 0 0 3px rgba(106, 163, 41, 0.18);
+}
+
+/* page d'accueil : lien d'un exercice résolu */
+navbar a.lien-resolu {
+    background-color: var(--vert-pomme-fonce);
+}
+
+.badge-resolu {
+    margin-left: 0.5rem;
+    font-weight: 700;
+}
+
+/* résultat d'authentification (exercice 1 / auth.php) */
+.auth-result {
+    display: inline-block;
+    margin: 0;
+    padding: 0.8rem 1.2rem;
+    background-color: var(--vert-pomme-clair);
+    border: 1px solid var(--vert-bordure);
+    border-left: 5px solid var(--vert-pomme);
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--vert-pomme-fonce);
+}
+
+/* résultat de sélection de langue (exercice 3 / lang_*.php) */
+.lang-result {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 0.6rem 1.1rem;
+    background-color: var(--vert-pomme);
+    color: var(--blanc);
+    border-radius: 8px;
+    font-weight: 600;
+}

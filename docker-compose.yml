@@ -1,0 +1,31 @@
+services:
+  php:
+    build:
+      context: .
+    container_name: php_apache_eval
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:5.7
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: formation_security
+    volumes:
+      # - ./mysql:/var/lib/mysql
+      - ./user.sql:/docker-entrypoint-initdb.d/user.sql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin-security_eval
+    ports:
+      - "8082:80"
+    environment:
+      PMA_HOST: mysql
+      MYSQL_ROOT_PASSWORD: root
